@@ -1,0 +1,67 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="step-indicator">
+      <span class="step done">1</span>
+      <span class="step-line active"></span>
+      <span class="step active">2</span>
+      <span class="step-line"></span>
+      <span class="step">3</span>
+      <span class="step-line"></span>
+      <span class="step">4</span>
+    </div>
+    <h1>Set Your Availability</h1>
+    <p>Let clients know when you are available to work</p>
+  </div>
+
+  <div class="schedule-content">
+    <div class="card-section">
+      <h3>Available Days</h3>
+      <div class="days-grid">
+        <div class="day-btn"
+             *ngFor="let day of days"
+             [ngClass]="{ 'active': day.selected }"
+             (click)="toggleDay(day)">
+          {{ day.name }}
+        </div>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <h3>Working Hours</h3>
+      <div class="hours-row">
+        <div class="hour-input">
+          <label>Start Time</label>
+          <div class="time-display">08:00 AM</div>
+        </div>
+        <span class="hour-separator">to</span>
+        <div class="hour-input">
+          <label>End Time</label>
+          <div class="time-display">05:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <h3>Booking Options</h3>
+      <div class="options-grid">
+        <div class="option-card"
+             *ngFor="let option of options"
+             [ngClass]="{ 'active': option.selected }"
+             (click)="toggleOption(option)">
+          <div class="option-icon">{{ option.icon }}</div>
+          <div class="option-info">
+            <strong>{{ option.name }}</strong>
+            <span>{{ option.description }}</span>
+          </div>
+          <div class="radio-dot" [ngClass]="{ 'checked': option.selected }"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a routerLink="/services" class="btn-outline-custom">Back</a>
+    <a routerLink="/verification" class="btn-primary-custom">Next Step: Verification</a>
+  </div>
+</div>
+<app-footer></app-footer>

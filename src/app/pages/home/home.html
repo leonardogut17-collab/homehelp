@@ -1,0 +1,49 @@
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <span class="hero-badge">Trusted Domestic Services</span>
+      <h1>Find trusted domestic services <span class="highlight">near you</span></h1>
+      <p>Connect with verified professionals for cleaning, plumbing, organization and more. Safe, reliable and affordable.</p>
+      <div class="hero-buttons">
+        <a routerLink="/services" class="btn-primary-custom">Get Started</a>
+        <a routerLink="/services" class="btn-outline-custom">Browse Workers</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card">
+        <div class="worker-avatar">E</div>
+        <div class="worker-info">
+          <strong>Elena Rodriguez</strong>
+          <span>Professional Cleaner</span>
+          <div class="rating">5.0 rating - 200+ jobs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-container">
+    <div class="stat-item" *ngFor="let stat of stats">
+      <h3>{{ stat.value }}</h3>
+      <p>{{ stat.label }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="section-container">
+    <h2>Popular Services</h2>
+    <p class="section-sub">Choose from our wide range of professional home services</p>
+    <div class="services-grid">
+      <div class="service-card" *ngFor="let service of services">
+        <div class="service-icon">{{ service.icon }}</div>
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+        <span class="workers-badge">{{ service.workers }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-footer></app-footer>

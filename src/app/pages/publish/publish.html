@@ -1,0 +1,85 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="step-indicator">
+      <span class="step done">1</span>
+      <span class="step-line active"></span>
+      <span class="step done">2</span>
+      <span class="step-line active"></span>
+      <span class="step done">3</span>
+      <span class="step-line active"></span>
+      <span class="step active">4</span>
+    </div>
+    <h1>Profile Preview</h1>
+    <p>Review your profile before publishing</p>
+  </div>
+
+  <div class="publish-grid">
+    <div class="profile-col">
+      <div class="card-section">
+        <div class="profile-top">
+          <div class="avatar">{{ profile.avatar }}</div>
+          <div class="profile-info">
+            <h2>{{ profile.name }}</h2>
+            <p class="title">{{ profile.title }}</p>
+            <p class="location">{{ profile.location }}</p>
+            <div class="rating-row">
+              <span class="star">★</span>
+              <strong>{{ profile.rating }}</strong>
+              <span class="jobs">{{ profile.jobs }} jobs completed</span>
+            </div>
+          </div>
+        </div>
+        <p class="bio">{{ profile.bio }}</p>
+      </div>
+
+      <div class="card-section">
+        <h3>Services & Rates</h3>
+        <div class="services-list">
+          <div class="service-row" *ngFor="let service of services">
+            <span class="service-name">{{ service.name }}</span>
+            <span class="service-price">{{ service.price }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <h3>Languages</h3>
+        <div class="tags-row">
+          <span class="tag" *ngFor="let lang of profile.languages">{{ lang }}</span>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <h3>Certifications</h3>
+        <div class="tags-row">
+          <span class="tag cert" *ngFor="let cert of profile.certifications">{{ cert }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="card-section">
+        <h3>Profile Completeness</h3>
+        <div class="completeness-value">{{ completeness }}%</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="completeness"></div>
+        </div>
+        <ul class="checklist">
+          <li *ngFor="let item of checklist" [class.done]="item.done">
+            <span class="check">{{ item.done ? '✓' : '○' }}</span>
+            {{ item.label }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a routerLink="/verification" class="btn-outline-custom">Back</a>
+    <div class="footer-actions">
+      <button class="btn-outline-custom">Save as Draft</button>
+      <button class="btn-primary-custom">Publish Profile</button>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

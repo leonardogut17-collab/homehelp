@@ -1,0 +1,67 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="step-indicator">
+      <span class="step done">1</span>
+      <span class="step-line active"></span>
+      <span class="step done">2</span>
+      <span class="step-line active"></span>
+      <span class="step active">3</span>
+      <span class="step-line"></span>
+      <span class="step">4</span>
+    </div>
+    <h1>Identity Verification</h1>
+    <p>Verify your identity to build trust with clients</p>
+  </div>
+
+  <div class="verification-grid">
+    <div class="main-col">
+      <div class="card-section">
+        <h3>Upload ID Document</h3>
+        <div class="upload-grid">
+          <div class="upload-box" [ngClass]="{ 'uploaded': frontUploaded }" (click)="uploadFront()">
+            <div class="upload-icon">{{ frontUploaded ? '✓' : 'F' }}</div>
+            <strong>{{ frontUploaded ? 'Front Uploaded' : 'Front Side' }}</strong>
+            <span>{{ frontUploaded ? 'Click to change' : 'Click to upload' }}</span>
+          </div>
+          <div class="upload-box" [ngClass]="{ 'uploaded': backUploaded }" (click)="uploadBack()">
+            <div class="upload-icon">{{ backUploaded ? '✓' : 'B' }}</div>
+            <strong>{{ backUploaded ? 'Back Uploaded' : 'Back Side' }}</strong>
+            <span>{{ backUploaded ? 'Click to change' : 'Click to upload' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-section">
+        <h3>Face Recognition</h3>
+        <div class="face-card">
+          <div class="face-circle">
+            <div class="face-icon">F</div>
+          </div>
+          <div class="face-info">
+            <strong>Liveness Detection</strong>
+            <p>A quick selfie to confirm your identity matches your ID document.</p>
+            <button class="btn-primary-custom">Start Verification</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col">
+      <div class="card-section">
+        <h3>Requirements</h3>
+        <ul class="requirements-list">
+          <li *ngFor="let req of requirements" [ngClass]="{ 'done': req.done }">
+            <span class="req-icon">{{ req.done ? '✓' : '○' }}</span>
+            {{ req.text }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <a routerLink="/schedule" class="btn-outline-custom">Back</a>
+    <a routerLink="/publish" class="btn-primary-custom">Next Step: Publish</a>
+  </div>
+</div>
+<app-footer></app-footer>
