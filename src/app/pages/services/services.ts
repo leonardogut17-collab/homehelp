@@ -1,30 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NgFor, NgClass, NgIf } from '@angular/common';
 import { Footer } from '../../shared/footer/footer';
+
+interface ServiceItem {
+  id: number;
+  name: string;
+  icon: string;
+  experience: string;
+  price: string;
+  selected: boolean;
+}
 
 @Component({
   selector: 'app-services',
-  imports: [RouterLink, NgFor, NgClass, NgIf, Footer],
   templateUrl: './services.html',
-  styleUrl: './services.css'
+  styleUrl: './services.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, Footer]
 })
 export class Services {
-  services = [
-    { id: 1, icon: 'C', name: 'Deep Cleaning', price: '$35/hr', experience: '8 years Experience', selected: true },
-    { id: 2, icon: 'O', name: 'Home Organization', price: '$45/hr', experience: '5 years Experience', selected: false },
-    { id: 3, icon: 'L', name: 'Laundry', price: '$25/hr', experience: '6 years Experience', selected: false },
-    { id: 4, icon: 'P', name: 'Plumbing', price: '$55/hr', experience: '10 years Experience', selected: false },
-    { id: 5, icon: 'G', name: 'Gardening', price: '$30/hr', experience: '4 years Experience', selected: false },
-    { id: 6, icon: 'W', name: 'Window Cleaning', price: '$28/hr', experience: '3 years Experience', selected: false }
+  services: ServiceItem[] = [
+    { id: 1, name: 'Cleaning', icon: '🧹', experience: '2 years', price: '$50/hr', selected: false },
+    { id: 2, name: 'Plumbing', icon: '🔧', experience: '3 years', price: '$80/hr', selected: false },
+    { id: 3, name: 'Electrician', icon: '⚡', experience: '4 years', price: '$70/hr', selected: false },
+    { id: 4, name: 'Painting', icon: '🎨', experience: '1 year', price: '$45/hr', selected: false },
   ];
 
-  toggleService(id: number) {
-    const service = this.services.find(s => s.id === id);
-    if (service) service.selected = !service.selected;
+  get selectedCount(): number {
+    return this.services.filter(s => s.selected).length;
   }
 
-  get selectedCount() {
-    return this.services.filter(s => s.selected).length;
+  toggleService(id: number): void {
+    const service = this.services.find(s => s.id === id);
+    if (service) service.selected = !service.selected;
   }
 }

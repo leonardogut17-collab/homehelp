@@ -1,0 +1,25 @@
+<div class="workers-container">
+    <div class="workers-header">
+      <h1>Browse Workers</h1>
+      <p>Find the perfect professional for your home</p>
+    </div>
+  
+    <div class="workers-grid">
+      @for (worker of workers; track worker.id) {
+        <div class="worker-card">
+          <div class="worker-avatar">{{ worker.avatar }}</div>
+          <div class="worker-info">
+            <h3>{{ worker.name }}</h3>
+            <p class="profession">{{ worker.profession }}</p>
+            <div class="worker-stats">
+              <span class="rating">⭐ {{ worker.rating }}</span>
+              <span class="jobs">{{ worker.jobs }}+ jobs</span>
+            </div>
+          </div>
+          <a [routerLink]="['/worker', worker.id]" class="view-btn">
+            View Profile
+          </a>
+        </div>
+      }
+    </div>
+  </div>

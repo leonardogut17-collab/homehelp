@@ -1,0 +1,41 @@
+<div class="detail-container">
+    @if (worker) {
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+  
+      <div class="worker-card">
+        <div class="worker-header">
+          <div class="avatar">{{ worker.avatar }}</div>
+          <div class="worker-info">
+            <h1>{{ worker.name }}</h1>
+            <p class="profession">{{ worker.profession }}</p>
+            <p class="location">📍 {{ worker.location }}</p>
+          </div>
+        </div>
+  
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-value">{{ worker.rating }}</span>
+            <span class="stat-label">Rating</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ worker.jobs }}+</span>
+            <span class="stat-label">Jobs Done</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">${{ worker.price }}</span>
+            <span class="stat-label">Per Service</span>
+          </div>
+        </div>
+  
+        <div class="description">
+          <h2>About</h2>
+          <p>{{ worker.description }}</p>
+        </div>
+  
+        <button class="hire-btn">Hire {{ worker.name }}</button>
+      </div>
+    } @else {
+      <p class="not-found">Worker not found.</p>
+      <a routerLink="/" class="back-btn">← Back to Home</a>
+    }
+  </div>
